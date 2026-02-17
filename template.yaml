@@ -1,0 +1,24 @@
+Parameters:
+  BucketName:
+    Type: String
+    Description: Name of the S3 bucket
+    Default: my-test-bucket
+
+Resources:
+  Bucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: !Ref BucketName
+      VersioningConfiguration:
+        Status: Enabled
+      Tags:
+        - Key: ManagedBy
+          Value: cfn-cli
+
+Outputs:
+  BucketName:
+    Description: Name of the S3 bucket
+    Value: !Ref Bucket
+  BucketArn:
+    Description: ARN of the S3 bucket
+    Value: !GetAtt Bucket.Arn
